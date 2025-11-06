@@ -169,10 +169,46 @@ class Tree {
 
 		return search(this.root, value);
 	};
+
+	/**
+	 * Traverse the tree and call the callback on each node
+	 * Breadth-First Search (BFS), FIFO queue, layer-by-layer
+	 * @param {function} callback - a function called on each node
+	 * @ref https://www.codecademy.com/article/bfs-vs-dfs
+	 */
+	levelOrderForEach = (callback) => {
+		if (!callback) {
+			throw Error('a callback is required!');
+		}
+
+		let queue = [];
+
+		// add root node to queue
+		queue.push(this.root);
+		let currNode = queue.shift();
+
+		while (currNode !== null) {
+			callback(currNode);
+
+			if (currNode.left) {
+				queue.push(currNode.left);
+			}
+			if (currNode.right) {
+				queue.push(currNode.right);
+			}
+
+			if (queue.length > 0) {
+				currNode = queue.shift();
+			} else {
+				currNode = null;
+			}
+		}
+	};
 }
 
 let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 prettyPrint(tree.root);
 tree.deleteItem(3);
 prettyPrint(tree.root);
-console.log(tree.find(8));
+tree.levelOrderForEach();
+prettyPrint(tree.root);
