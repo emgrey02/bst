@@ -157,6 +157,7 @@ class Tree {
 	 */
 	find = (value) => {
 		let search = (currNode, value) => {
+			if (currNode === null) return null;
 			//base case
 			if (currNode.data == value) return currNode;
 
@@ -207,8 +208,9 @@ class Tree {
 
 	/**
 	 * Traverse the Tree and call the callback on each node
-	 * Depth-First Search (DFS), LIFO
+	 * Depth-First Search (DFS)
 	 * Inorder traversal = left, root, right
+	 * The traversal order is also a sorted array of values in tree
 	 * @param {function} callback
 	 */
 	inOrderForEach = (callback) => {
@@ -216,27 +218,77 @@ class Tree {
 			throw Error('a callback is required!');
 		}
 
-		let dfs = (root) => {
-			if (root) {
-				callback(root);
-				dfs(root.left);
-				dfs(root.right);
-			}
+		let inorder = (root) => {
+			//base case
+			if (root === null) return;
+
+			inorder(root.left);
+			callback(root);
+			inorder(root.right);
 		};
 
-		dfs(this.root);
+		inorder(this.root);
 	};
 
+	/**
+	 * Traverse the Tree and call the callback on each node
+	 * Depth-First Seach (DFS)
+	 * preorder traversal - root, left, right
+	 * @param {function} callback
+	 */
 	preOrderForEach = (callback) => {
 		if (!callback) {
 			throw Error('a callback is required!');
 		}
+
+		let preorder = (root) => {
+			//base case
+			if (root === null) return;
+
+			callback(root);
+			preorder(root.left);
+			preorder(root.right);
+		};
+
+		preorder(this.root);
 	};
 
+	/**
+	 * Traverse the Tree and call the callback on each node
+	 * Depth-First Search
+	 * postorder traversal - left, right, root
+	 * @param {function} callback
+	 */
 	postOrderForEach = (callback) => {
 		if (!callback) {
 			throw Error('a callback is required!');
 		}
+
+		let postorder = (root) => {
+			if (root === null) return;
+
+			postorder(root.left);
+			postorder(root.right);
+			callback(root);
+		};
+
+		postorder(this.root);
+	};
+
+	/**
+	 * Get the height of the node containing the given value
+	 * Height is the max number of edges between this node and a leaf node
+	 * An edge is the line that connects two nodes
+	 * Returns null if value isn't found in the tree
+	 * @param {number} value - data property of node
+	 */
+	height = (value) => {
+		// first we find the node
+		let thisNode = this.find(value);
+
+		if (thisNode === null) return null;
+
+		// count the number of
 	};
 }
 
@@ -244,5 +296,6 @@ let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 prettyPrint(tree.root);
 tree.deleteItem(3);
 prettyPrint(tree.root);
-tree.levelOrderForEach();
+console.log(tree.postOrderForEach((x) => (x.data *= 2)));
 prettyPrint(tree.root);
+console.log(tree.find(6));
