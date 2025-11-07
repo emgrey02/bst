@@ -204,6 +204,40 @@ class Tree {
 			}
 		}
 	};
+
+	/**
+	 * Traverse the Tree and call the callback on each node
+	 * Depth-First Search (DFS), LIFO
+	 * Inorder traversal = left, root, right
+	 * @param {function} callback
+	 */
+	inOrderForEach = (callback) => {
+		if (!callback) {
+			throw Error('a callback is required!');
+		}
+
+		let dfs = (root) => {
+			if (root) {
+				callback(root);
+				dfs(root.left);
+				dfs(root.right);
+			}
+		};
+
+		dfs(this.root);
+	};
+
+	preOrderForEach = (callback) => {
+		if (!callback) {
+			throw Error('a callback is required!');
+		}
+	};
+
+	postOrderForEach = (callback) => {
+		if (!callback) {
+			throw Error('a callback is required!');
+		}
+	};
 }
 
 let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
