@@ -281,6 +281,7 @@ class Tree {
 	 * An edge is the line that connects two nodes
 	 * Returns null if value isn't found in the tree
 	 * @param {number} value - data property of node
+	 * @ref https://www.geeksforgeeks.org/dsa/height-and-depth-of-a-node-in-a-binary-tree/
 	 */
 	height = (value) => {
 		// first we find the node
@@ -288,14 +289,77 @@ class Tree {
 
 		if (thisNode === null) return null;
 
-		// count the number of
+		// height is node count - 1, so we start with -1 and add to it
+		let height = { value: -1 };
+
+		// count nodes to leaf node
+		let countnodes = (root, value, height) => {
+			// base case
+			if (root === null) return -1;
+
+			// max height of left and right subtree
+			let leftHeight = countnodes(root.left, value, height);
+			let rightHeight = countnodes(root.right, value, height);
+
+			// get height of current node
+			let h = Math.max(leftHeight, rightHeight) + 1;
+
+			// update height if this node has the value
+			if (root.data === value) {
+				height.value = h;
+			}
+
+			return h;
+		};
+
+		countnodes(this.root, value, height);
+		return height.value;
+	};
+
+	/**
+	 * Get the depth of the node containing the given value
+	 * Depth is the number of edges between this node to the root node
+	 * An edge is the line that connects two nodes
+	 * Returns null if value isn't found in tree
+	 * @param {number} value - data property of node
+	 */
+	depth = (value) => {
+		// find the node
+		let thisNode = this.find(value);
+
+		if (thisNode === null) return null;
+
+		let depth = { value: -1 };
+
+		let countnodes = (node, value, depth) => {
+			//base case
+			if (node === null) return -1;
+
+			//check left subtree for node
+			let left = countnodes(node.left, value, depth);
+
+			//check right subtree for node
+			let right = countnodes(node.right, value, depth);
+
+			// add 1 to depth if node is found or is in either subtree
+			if (node.data === value) {
+				return depth.value + 1;
+			} else if (left >= 0) {
+				return left + 1;
+			} else if (right >= 0) {
+				return right + 1;
+			}
+
+			return depth.value;
+		};
+
+		return countnodes(this.root, value, depth);
 	};
 }
 
 let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 prettyPrint(tree.root);
-tree.deleteItem(3);
 prettyPrint(tree.root);
-console.log(tree.postOrderForEach((x) => (x.data *= 2)));
+// console.log(tree.postOrderForEach((x) => (x.data *= 2)));
 prettyPrint(tree.root);
-console.log(tree.find(6));
+console.log(tree.depth(7));
