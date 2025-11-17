@@ -355,11 +355,63 @@ class Tree {
 
 		return countnodes(this.root, value, depth);
 	};
+
+	/**
+	 * Checks if the tree is balanced:
+	 * Height diff btwn left & right subtrees is <= 1 &
+	 * Both left & right subtrees are balanced
+	 * @returns {boolean} - whether tree is balanced or not
+	 */
+	isBalanced = () => {
+		let checkBal = (node) => {
+			//base case
+			if (node === null || node.right === null || node.left === null)
+				return true;
+
+			// get height of left and right subtree
+			let leftHeight = this.height(node.left.data);
+			let rightHeight = this.height(node.right.data);
+
+			let diff = Math.abs(leftHeight - rightHeight);
+
+			if (diff > 1) return false;
+
+			return checkBal(node.left) && checkBal(node.right);
+		};
+
+		return checkBal(this.root);
+	};
+
+	/**
+	 * reblances an unbalanced tree
+	 */
+	rebalance = () => {
+		// gather nodes and put into array
+		let array = [];
+		this.inOrderForEach((x) => array.push(x.data));
+
+		// rebuild tree
+		this.root = this.buildTree(array);
+	};
 }
 
 let tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
 prettyPrint(tree.root);
+console.log(`Balanced? ${tree.isBalanced()}`);
+console.log(
+	`Level order: ${tree.levelOrderForEach((x) => console.log(x.data))}`
+);
+console.log(`Preorder: ${tree.preOrderForEach((x) => console.log(x.data))}`);
+console.log(`Postorder: ${tree.postOrderForEach((x) => console.log(x.data))}`);
+console.log(`Inorder: ${tree.inOrderForEach((x) => console.log(x.data))}`);
+tree.insert(100);
+tree.insert(120);
+tree.insert(130);
+tree.insert(140);
+tree.insert(150);
+tree.insert(160);
 prettyPrint(tree.root);
-// console.log(tree.postOrderForEach((x) => (x.data *= 2)));
+console.log(`Balanced? ${tree.isBalanced()}`);
+tree.rebalance();
 prettyPrint(tree.root);
-console.log(tree.depth(7));
+console.log(`Balanced? ${tree.isBalanced()}`);
